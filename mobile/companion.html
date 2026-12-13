@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>LiveVoz V15</title>
+<style>
+:root{color-scheme:dark;--bg:#07090d;--panel:#11151d;--line:#283142;--muted:#9ca7ba;--green:#60d69a;--yellow:#f1c40f;--blue:#2f78ff;--red:#ff6f7d}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at top,#171d28,#07090d 52%);color:#f7f9fc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}
+.shell{width:min(94vw,720px);margin:auto;padding:16px 0 max(24px,env(safe-area-inset-bottom))}.brand{display:flex;align-items:center;gap:12px;padding:8px 4px 16px}.brand img{width:44px;height:44px;object-fit:cover;border-radius:10px;background:#fff}.brand strong{display:block;font-size:1.02rem}.brand small{display:block;color:var(--muted);margin-top:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:1.35rem;margin:0 0 6px}h2{font-size:1rem;margin:0}.muted{color:var(--muted);font-size:.82rem;line-height:1.45;margin:0 0 14px}
+.field{display:grid;gap:6px;margin-top:12px}.field label{font-size:.76rem;color:#c8d0dd}input,select{width:100%;min-height:44px;padding:10px 12px;color:#fff;background:#090d13;border:1px solid #303b4d;border-radius:9px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.button{min-height:44px;padding:10px 13px;border:1px solid #344054;border-radius:9px;background:#1b2330;color:#fff;font-weight:800;cursor:pointer}.button.primary{background:var(--blue);border-color:#3f7fff}.button.icon{min-width:44px;padding:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions .button{flex:1}
+.status{padding:10px 12px;border:1px solid #303846;border-radius:9px;color:var(--muted);font-size:.8rem;margin-top:12px}.status.ok{color:var(--green);border-color:#275b46}.status.bad{color:var(--red);border-color:#63323a}.hidden{display:none!important}.live-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.badge{padding:5px 8px;border-radius:99px;background:#253141;color:#aab8ca;font-size:.68rem;font-weight:800}
+.song{text-align:center;padding:24px 4px 10px}.song small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;overflow-wrap:anywhere}.song h1{font-size:clamp(1.7rem,8vw,3rem);overflow-wrap:anywhere;margin-top:8px}.chord{color:var(--green);font:800 1.15rem ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;margin:10px 0}.lyric{color:var(--yellow);font-size:clamp(1.35rem,6vw,2.2rem);font-weight:850;line-height:1.25;overflow-wrap:anywhere;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.stat{padding:9px 5px;text-align:center;border:1px solid #242d3a;border-radius:9px;background:#090d13}.stat small{display:block;color:var(--muted);font-size:.64rem}.stat strong{display:block;margin-top:4px;font-size:.86rem}.transpose{display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;margin-top:12px}.transpose span{display:grid;place-items:center;border:1px solid #303b4d;border-radius:9px;font-weight:900}
+.sheet{margin-top:14px;border-top:1px solid #283142;padding-top:13px}.sheet-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.sheet-lines{display:grid;gap:6px;max-height:54dvh;overflow:auto;overscroll-behavior:contain}.sheet-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;padding:9px;border-bottom:1px solid #252e3b;border-radius:7px}.sheet-row.current{background:#24210f;border-left:3px solid var(--yellow);padding-left:6px}.number{font:700 .72rem ui-monospace,monospace;color:#77859b;padding-top:2px}.sheet-chord{color:var(--green);font:700 .82rem ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.sheet-lyric{margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
+.host-qr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}.host-qr canvas{width:132px;height:132px;background:#fff;border-radius:8px;padding:5px}.host-url{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}.host-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.offline-tabs{display:flex;gap:7px;overflow:auto;margin:10px 0}.offline-tabs button{white-space:nowrap}.offline-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.offline-list{display:grid;gap:7px;max-height:48dvh;overflow:auto}.offline-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:1px solid #293445;border-radius:9px;background:#090d13}.offline-item.current{border-color:var(--yellow);background:#24210f}.offline-item b{overflow-wrap:anywhere}.offline-item small{display:block;color:var(--muted);margin-top:3px}.offline-program{display:grid;gap:7px}.offline-program-row{display:grid;grid-template-columns:52px minmax(0,1fr) 80px auto;gap:7px;align-items:center;padding:8px;border:1px solid #293445;border-radius:9px}.offline-program-row input,.offline-program-row select{min-height:38px;padding:6px}.offline-notes{min-height:90px}.offline-badge{color:var(--green)}.offline-song-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.offline-role{display:flex;align-items:center;gap:8px;margin:10px 0}.offline-role select{max-width:210px}.offline-overlay{position:fixed;inset:0;z-index:100200;background:#07090d;color:#f7f9fc;display:none;overflow:auto;padding:12px}.offline-overlay.show{display:block}.offline-overlay-inner{max-width:980px;margin:auto}.offline-overlay-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:#0b0f15;border-bottom:1px solid var(--line)}.offline-present-lines{display:grid;gap:12px;padding:12px}.offline-present-row{padding:10px;border-bottom:1px solid #283142;font-size:clamp(1.25rem,5vw,2.2rem);line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}.offline-present-row.active{border-left:4px solid var(--yellow);background:#24210f}.offline-present-chord{color:var(--green);font:800 clamp(1rem,3vw,1.35rem) ui-monospace,Consolas,monospace;white-space:pre-wrap}.offline-present-lyric{color:var(--yellow);font-weight:750;margin-top:3px}.offline-event-row{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;padding:12px 6px;border-bottom:1px solid var(--line);font-size:1.05rem}.offline-event-time{font-weight:850;color:#9fc1ff}.offline-modal{position:fixed;inset:0;z-index:100210;display:none;background:#07090df7;overflow:auto;padding:14px}.offline-modal.show{display:block}.offline-form{max-width:780px;margin:auto;display:grid;gap:10px}.offline-form textarea{width:100%;min-height:160px;padding:10px;color:#fff;background:#090d13;border:1px solid #303b4d;border-radius:9px}
+@media(max-width:420px){.shell{width:calc(100% - 20px);padding-top:10px}.panel{padding:12px}.grid{grid-template-columns:1fr}.sheet-lines{max-height:48dvh}.offline-program-row{grid-template-columns:48px minmax(0,1fr) 64px}.offline-program-row>div:last-child{grid-column:1/-1}.offline-overlay-head{align-items:flex-start;flex-wrap:wrap}.offline-role{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="brand"><img src="./livevoz-logo.png" alt=""><div><strong>LiveVoz Teleprompter</strong><small>Modo móvil independiente · V15</small></div></header>
+  <section id="setup" class="panel">
+    <h1>Elige cómo usar LiveVoz</h1>
+    <p class="muted">El modo independiente guarda biblioteca, setlists, ensayo y esquemas en este teléfono. El servidor es opcional.</p>
+    <button id="offlineOpen" class="button primary" style="width:100%;margin-bottom:12px">Usar sin servidor</button>
+    <h2>Conexión opcional</h2>
+    <h1>Conectar al escenario</h1>
+    <p class="muted">Usa la dirección del servidor y el PIN que comparte el operador. Conecta primero el operador para crear la sala.</p>
+    <button id="hostStart" class="button primary" style="width:100%;margin-bottom:8px">Hospedar desde este teléfono</button>
+    <div id="hostStartStatus" class="status">El teléfono creará la sala y mantendrá Stage Network activo.</div>
+    <div class="field"><label for="server">Servidor WebSocket</label><input id="server" inputmode="url" autocomplete="url" placeholder="ws://192.168.1.20:8080"></div>
+    <div class="grid"><div class="field"><label for="room">Sala</label><input id="room" maxlength="128" value="default"></div><div class="field"><label for="pin">PIN / token</label><input id="pin" type="password" maxlength="64" autocomplete="off"></div></div>
+    <div class="grid"><div class="field"><label for="name">Nombre</label><input id="name" maxlength="60" autocomplete="name" placeholder="Tu nombre"></div><div class="field"><label for="instrument">Instrumento</label><select id="instrument"><option value="singer">Cantante</option><option value="guitar" selected>Guitarra</option><option value="bass">Bajo</option><option value="bajo_quinto">Bajo quinto</option><option value="keyboard">Teclado</option><option value="accordion">Acordeón</option><option value="trumpet_bb">Trompeta Sib</option><option value="tenor_sax_bb">Sax tenor Sib</option><option value="alto_sax_eb">Sax alto Mib</option><option value="baritone_sax_eb">Sax barítono Mib</option><option value="trombone">Trombón</option><option value="drums">Batería</option><option value="percussion">Percusión</option><option value="hybrid">Letra + acordes</option></select></div></div>
+    <div class="grid"><div class="field"><label for="transpose">Transposición personal (semitonos)</label><input id="transpose" type="number" min="-12" max="12" value="0"></div><div class="field"><label for="role">Vista</label><select id="role"><option value="musician" selected>Músico</option><option value="singer">Cantante</option><option value="hybrid">Letra + acordes</option><option value="operator">Operador</option></select></div></div>
+    <button id="connect" class="button primary" style="width:100%;margin-top:15px">Conectar</button><div id="status" class="status" role="status">Listo para conectar.</div>
+  </section>
+  <section id="offline" class="panel hidden">
+    <div class="live-head">
+      <div><strong>Modo independiente</strong><div id="offlineStatus" class="muted">Sin conexión necesaria</div></div>
+      <button id="offlineClose" class="button">Conectar / salir</button>
+    </div>
+    <div class="offline-toolbar">
+      <label class="button primary" for="offlineImport">Importar respaldo</label>
+      <input id="offlineImport" type="file" accept="application/json" hidden>
+      <button id="offlineExport" class="button">Exportar respaldo</button>
+      <button id="offlineFullscreen" class="button icon" title="Pantalla completa">⛶</button>
+    </div>
+    <div class="offline-role"><label for="offlineView">Mostrar para:</label><select id="offlineView"><option value="musician">Músico · letra y acordes</option><option value="singer">Cantante · solo letra</option><option value="hybrid">Mixto · letra y acordes</option></select></div>
+    <nav class="offline-tabs" aria-label="Secciones móviles">
+      <button id="offlineTabLibrary" class="button primary" data-offline-tab="library">Biblioteca</button>
+      <button id="offlineTabSetlist" class="button" data-offline-tab="setlist">Setlist</button>
+      <button id="offlineTabProgram" class="button" data-offline-tab="program">Esquema</button>
+      <button id="offlineTabRehearse" class="button" data-offline-tab="rehearse">Ensayo</button>
+    </nav>
+    <section id="offlineLibrary">
+      <div class="offline-toolbar"><input id="offlineSearch" placeholder="Buscar título, categoría, tono o letra"><button id="offlineNewSong" class="button primary">+ Nueva canción</button></div>
+      <div id="offlineList" class="offline-list"></div>
+    </section>
+    <section id="offlineSetlist" class="hidden">
+      <div class="offline-toolbar">
+        <select id="offlineConcert" aria-label="Setlist activo"></select>
+        <input id="offlineConcertName" maxlength="100" placeholder="Nombre del setlist">
+        <button id="offlineNewConcert" class="button primary">+ Crear setlist</button>
+        <button id="offlineDeleteConcert" class="button">Eliminar setlist</button>
+      </div>
+      <div class="offline-toolbar"><select id="offlineAddSongSelect" aria-label="Canción para agregar"></select><button id="offlineAddSetlist" class="button primary">Agregar canción</button></div>
+      <div id="offlineSetlistList" class="offline-list"></div>
+    </section>
+    <section id="offlineProgram" class="hidden">
+      <div class="offline-toolbar"><input id="offlineProgramName" placeholder="Nombre del evento"><input id="offlineProgramStart" type="time" value="18:00" aria-label="Hora inicial"></div>
+      <div class="offline-toolbar">
+        <select id="offlineTemplate" aria-label="Plantilla">
+          <option value="">Plantilla…</option><option value="misa">Misa</option><option value="servicio">Servicio / culto</option><option value="concierto">Concierto</option><option value="boda">Boda</option>
+        </select>
+        <button id="offlineCreateProgram" class="button primary">Crear esquema</button>
+        <input id="offlineNewProgramTitle" maxlength="100" placeholder="Nuevo momento">
+        <input id="offlineNewProgramDuration" type="number" min="0" max="480" value="5" aria-label="Duración del nuevo momento">
+        <button id="offlineAddProgram" class="button">Agregar momento</button>
+        <button id="offlineShowProgram" class="button">Ver esquema completo</button>
+      </div>
+      <div id="offlineProgramList" class="offline-program"></div>
+    </section>
+    <section id="offlineRehearse" class="hidden">
+      <p class="muted">Marca canciones para ensayar y registra una nota rápida.</p>
+      <div id="offlineRehearseList" class="offline-list"></div>
+    </section>
+    <div class="song">
+      <small id="offlineSongMeta">Modo independiente</small>
+      <h1 id="offlineSongTitle">Selecciona una canción</h1>
+      <div id="offlineChord" class="chord"></div>
+      <div id="offlineLyric" class="lyric"></div>
+    </div>
+    <div class="stats"><div class="stat"><small>Tono</small><strong id="offlineKey">—</strong></div><div class="stat"><small>BPM</small><strong id="offlineBpm">—</strong></div><div class="stat"><small>Línea</small><strong id="offlineLine">—</strong></div></div>
+    <div class="transpose"><button id="offlineTransposeDown" class="button">− 1</button><span id="offlineTranspose">0 st</span><button id="offlineTransposeUp" class="button">+ 1</button></div>
+    <div class="offline-song-actions"><button id="offlineEditSong" class="button">Editar canción</button><button id="offlineDeleteSong" class="button">Eliminar canción</button><button id="offlineShowSong" class="button primary">Ver letra completa</button></div>
+    <div class="host-controls"><button id="offlinePrev" class="button">Anterior</button><button id="offlineNext" class="button primary">Siguiente</button><button id="offlinePrevSong" class="button">Canción anterior</button><button id="offlineNextSong" class="button">Canción siguiente</button><button id="offlineChorus" class="button">Ir al coro</button><button id="offlineFinal" class="button">Ir al final</button></div>
+    <section id="offlineSheet" class="sheet"><div class="sheet-title"><h2>Letra y acordes completos</h2></div><div id="offlineSheetLines" class="sheet-lines"></div></section>
+  </section>
+  <section id="offlinePresenter" class="offline-overlay" aria-label="Presentación de letra">
+    <div class="offline-overlay-inner">
+      <header class="offline-overlay-head"><div><strong id="offlinePresenterTitle">Canción</strong><small id="offlinePresenterMeta" class="muted"></small></div><div class="offline-toolbar"><button id="offlinePresenterPrev" class="button">Anterior</button><button id="offlinePresenterNext" class="button primary">Siguiente</button><button id="offlinePresenterFull" class="button icon" title="Pantalla completa">⛶</button><button id="offlinePresenterClose" class="button">Cerrar</button></div></header>
+      <div id="offlinePresenterLines" class="offline-present-lines"></div>
+    </div>
+  </section>
+  <section id="offlineProgramPresenter" class="offline-overlay" aria-label="Esquema completo">
+    <div class="offline-overlay-inner">
+      <header class="offline-overlay-head"><div><strong id="offlineProgramPresenterTitle">Esquema del evento</strong><small id="offlineProgramPresenterMeta" class="muted"></small></div><div class="offline-toolbar"><button id="offlineProgramPresenterFull" class="button icon" title="Pantalla completa">⛶</button><button id="offlineProgramPresenterClose" class="button">Cerrar</button></div></header>
+      <div id="offlineProgramPresenterList" class="offline-present-lines"></div>
+    </div>
+  </section>
+  <section id="offlineSongEditor" class="offline-modal" aria-label="Editor de canción"></section>
+  <section id="stage" class="panel hidden">
+    <div class="live-head"><div><strong id="identity">Escenario</strong><div class="muted" id="concert">Esperando al operador…</div></div><span id="badge" class="badge">DESCONECTADO</span></div>
+    <div class="song"><small id="songMeta">V15 · Stage Network</small><h1 id="songTitle">Esperando canción</h1><div id="currentChord" class="chord"></div><div id="currentLyric" class="lyric">La letra aparecerá aquí.</div></div>
+    <div class="stats"><div class="stat"><small>Tono</small><strong id="key">—</strong></div><div class="stat"><small>BPM</small><strong id="bpm">—</strong></div><div class="stat"><small>Línea</small><strong id="lineNumber">—</strong></div></div>
+    <div class="transpose"><button id="transposeDown" class="button">− 1</button><span id="transposeValue">0</span><button id="transposeUp" class="button">+ 1</button></div>
+    <section id="hostPanel" class="sheet hidden">
+      <div class="sheet-title"><h2>Control de anfitrión</h2><button id="hostStop" class="button">Detener servidor</button></div>
+      <div class="field"><label for="hostLibrary">Biblioteca V15 (JSON exportado)</label><input id="hostLibrary" type="file" accept="application/json"></div>
+      <div class="field"><label for="hostSong">Canción activa</label><select id="hostSong"></select></div>
+      <div class="host-controls"><button id="hostPrev" class="button">Línea anterior</button><button id="hostNext" class="button primary">Línea siguiente</button><button id="hostPrevSong" class="button">Canción anterior</button><button id="hostNextSong" class="button">Canción siguiente</button><button id="hostChorus" class="button">Ir al coro</button><button id="hostFinal" class="button">Ir al final</button></div>
+      <div class="host-qr"><canvas id="hostQr" width="132" height="132"></canvas><div><strong>Conecta el resto</strong><div id="hostInvite" class="host-url">Inicia el servidor para generar el QR.</div></div></div>
+    </section>
+    <div class="actions"><button id="sheetToggle" class="button primary">Ver canción completa</button><button id="settings" class="button">Conexión</button></div>
+    <section id="sheet" class="sheet hidden"><div class="sheet-title"><h2 id="sheetTitle">Letra y acordes</h2><button id="fullscreen" class="button icon" title="Pantalla completa">⛶</button></div><div id="sheetLines" class="sheet-lines"></div></section>
+  </section>
+</main>
+<script src="./qrcode.js"></script>
+<script src="./host-bridge.js"></script>
+<script src="./offline.js"></script>
+<script src="./companion.js"></script>
+</body>
+</html>

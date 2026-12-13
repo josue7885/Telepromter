@@ -1,0 +1,128 @@
+name: Build and publish LiveVoz downloads
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            runner: windows-latest
+            build: npm run dist:win
+            artifacts: release/LiveVoz Teleprompter *.exe
+          - platform: macOS
+            runner: macos-latest
+            build: npm run dist:mac
+            artifacts: |
+              release/*.dmg
+              release/*.zip
+          - platform: Linux
+            runner: ubuntu-latest
+            build: npm run dist:linux
+            artifacts: |
+              release/*.AppImage
+              release/*.deb
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate LiveVoz
+        run: npm run check
+
+      - name: Build desktop packages
+        run: ${{ matrix.build }}
+
+      - name: Upload desktop packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiveVoz-${{ matrix.platform }}
+          if-no-files-found: error
+          path: ${{ matrix.artifacts }}
+
+  android:
+    name: Build Android phone and tablet APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Validate LiveVoz
+        run: npm ci && npm run check
+
+      - name: Build installable Android APK
+        working-directory: mobile
+        run: |
+          npm run android:sync
+          cd android
+          ./gradlew assembleDebug
+
+      - name: Prepare Android download
+        run: |
+          VERSION=$(node -p "require('./mobile/package.json').version")
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk "LiveVoz-Android-$VERSION.apk"
+
+      - name: Upload Android package
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiveVoz-Android
+          if-no-files-found: error
+          path: LiveVoz-Android-*.apk
+
+  publish:
+    name: Publish GitHub release downloads
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish versioned release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: LiveVoz ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release-assets/*

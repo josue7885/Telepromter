@@ -15,7 +15,7 @@
     "stage-health": "node scripts/check-stage-network.cjs",
     "check": "node scripts/check-project.cjs",
     "dist": "electron-builder --publish never",
-    "dist:win": "electron-builder --win nsis portable --publish never",
+    "dist:win": "electron-builder --win portable --publish never",
     "dist:mac": "electron-builder --mac dmg zip --publish never",
     "dist:linux": "electron-builder --linux AppImage deb --publish never"
   },
@@ -50,6 +50,7 @@
       "livevoz-v14-3-run-order.js",
       "livevoz-v14-4-block-run-order.js",
       "livevoz-v15-professional.js",
+      "livevoz-v15-event-program.js",
       "livevoz-v15-operator-safety.js",
       "livevoz-mobile-v13-1.html",
       "livevoz-mobile-v13-2.html",
@@ -66,18 +67,8 @@
       "output": "release"
     },
     "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ],
+      "target": ["portable"],
       "icon": "livevoz-logo.png"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "LiveVoz Teleprompter"
     },
     "mac": {
       "target": [

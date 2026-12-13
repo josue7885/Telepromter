@@ -36,6 +36,7 @@ const STATIC_FILES = new Map([
   ["/livevoz-v14-3-run-order.js", ["livevoz-v14-3-run-order.js", "text/javascript; charset=utf-8"]],
   ["/livevoz-v14-4-block-run-order.js", ["livevoz-v14-4-block-run-order.js", "text/javascript; charset=utf-8"]],
   ["/livevoz-v15-professional.js", ["livevoz-v15-professional.js", "text/javascript; charset=utf-8"]],
+  ["/livevoz-v15-event-program.js", ["livevoz-v15-event-program.js", "text/javascript; charset=utf-8"]],
   ["/livevoz-v15-operator-safety.js", ["livevoz-v15-operator-safety.js", "text/javascript; charset=utf-8"]],
   ["/livevoz-logo.png", ["livevoz-logo.png", "image/png"]],
   ["/manifest.webmanifest", ["manifest.webmanifest", "application/manifest+json; charset=utf-8"]],

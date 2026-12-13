@@ -2,7 +2,7 @@ name: LiveVoz Quality
 
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "release/**"]
   pull_request:
     branches: [main]
 
@@ -16,10 +16,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Validate project
         run: npm run check

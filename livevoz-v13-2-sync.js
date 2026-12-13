@@ -34,6 +34,8 @@
       previousLine:safe(song?.lyrics?.[currentLineIndex-1],1200),
       nextLine:safe(song?.lyrics?.[currentLineIndex+1],1200),
       lineChords:safe(song?.chords?.[currentLineIndex],600),
+      fullLyrics:Array.isArray(song?.lyrics)?song.lyrics.slice(0,80).map(line=>safe(line,200)):[],
+      fullChords:Array.isArray(song?.chords)?song.chords.slice(0,80).map(line=>safe(line,80)):[],
       cue:safe(song?.cues?.[currentLineIndex],160),
       concertSongIds:Array.isArray(concert?.songIds)?concert.songIds.slice(0,300):[]
     };

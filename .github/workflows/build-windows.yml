@@ -2,9 +2,6 @@ name: Build LiveVoz Windows
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
 
 permissions:
   contents: read
@@ -21,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -40,6 +37,4 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           path: |
-            release/LiveVoz Teleprompter Setup 15.0.0.exe
-            release/LiveVoz Teleprompter 15.0.0.exe
-            release/*.blockmap
+            release/LiveVoz Teleprompter *.exe

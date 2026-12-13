@@ -1,0 +1,12 @@
+{
+  "appId": "app.livevoz.teleprompter",
+  "appName": "LiveVoz V15",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

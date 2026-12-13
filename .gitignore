@@ -1,0 +1,12 @@
+node_modules/
+release/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+mobile/www/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/**/build/
+mobile/android/**/capacitor-cordova-android-plugins/

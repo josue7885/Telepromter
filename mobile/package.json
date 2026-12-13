@@ -1,0 +1,21 @@
+{
+  "name": "livevoz-android",
+  "version": "15.0.0",
+  "private": true,
+  "description": "Aplicación compañera Android LiveVoz V15",
+  "scripts": {
+    "prepare:web": "node ../scripts/prepare-android.cjs",
+    "android:add": "npm run prepare:web && cap add android",
+    "android:sync": "npm run prepare:web && cap sync android",
+    "android:open": "npm run android:sync && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "esbuild": "^0.25.0"
+  }
+}
